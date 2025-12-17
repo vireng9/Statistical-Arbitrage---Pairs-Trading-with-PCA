@@ -6,7 +6,7 @@ A market-neutral mean-reversion strategy that builds “spreads” (linear combi
 - The core idea is to separate common factor risk (market, sector, macro) from idiosyncratic residuals using principal component analysis (PCA), then bet on the reversion of those         residuals to their long-run mean.
 - PCA is applied to returns of a cross section of related instruments to extract principal components (systematic factors) and residual “eigen portfolios” - statistically mean-reverting   residual spreads are traded via offsetting long/short positions in the underlying assets.
 ​
-## **Mechanics:**
+## **Mechanics**
 1.	**Universe & data** - select a homogeneous universe (e.g., sector ETFs, energy futures, base metals, commodity) and build a returns matrix over a formation window (eg: daily data).
 2.	**PCA and residual construction**
     - Run PCA on standardized returns to obtain principal components explaining most variance (market/sector factors). Keep the first kk PCs (e.g., explaining 80–95% of variance), and         project returns onto the orthogonal complement to obtain residual returns or “idiosyncratic” components.
@@ -26,14 +26,14 @@ A market-neutral mean-reversion strategy that builds “spreads” (linear combi
   - Statistical strength (correlation/cointegration) – a) cointegration tests (Engle–Granger, Johansen) to confirm that the price spread is I(0)I(0). b) pairs satisfy several conditions     simultaneously (e.g., minimum correlation, cointegration significance, bounded spread volatility, reasonable half-life) before trading.
 - **Persistence and robustness of mean reversion**
   - Half-life and OU parameters – a) estimate mean reversion speed and spread volatility (e.g., under an OU model) and favor pairs with shorter half-life and sufficient volatility,          since these offer more frequent, tradable oscillations with bounded risk. b) OU parameters (high mean reversion velocity, moderate variance) in addition to basic cointegration.
-  - Stability over time (rolling tests)
+  - Stability over time (rolling tests) - 
     a) rolling window cointegration or dynamic models (Kalman filter, time varying beta) to check whether the relationship’s parameters remain stable across regimes; drop pairs whose p-        values or betas drift significantly.
     b) Dynamic cointegration and state space approaches - updating parameters improves robustness and extends the profitable trading horizon compared with static coefficients.
 - **Profitability, risk, and capacity filters**
   - Transaction cost-adjusted performance – a) ranking by net Sharpe, Calmar, drawdown profile, and hit ratio. b)  remove pairs that violate risk constraints - maximum open duration,        maximum drawdown on the spread, or frequent stop outs.
   - Volatility and correlation regime – a) Pairs trading profits are sensitive to the volatility/correlation regime - sorting on volatility and correlation jointly can identify more         profitable pairs. b) Very low volatility spreads may not generate enough signal after costs, whereas extremely high volatility spreads may be too noisy or structurally unstable.
 
-## **Key Risks:**
+## **Key Risks**
   - **Structural breaks and regime shifts** - PCA loadings and cointegration relationships are not stable - corporate events, regime changes in volatility, or macro shocks can destroy       historical relationships, leading to persistent spread drift rather than mean reversion.
   - **Model and estimation risk** - Mis-specifying the number of principal components, over-fitting formation windows, or using in-sample optimized thresholds can generate attractive        back tests that fail out of sample, especially in high-dimensional universes with noisy data.
   - **Liquidity, costs, and execution** - High turnover and two-sided trading make P&L very sensitive to bid–ask spreads, impact, borrow costs, and short sale constraints; in stressed       markets, the assumed liquidity and borrow availability for one leg can disappear.
